@@ -36,7 +36,7 @@ uv run zensical build
 
 ### Publishing the Documentation
 
-The publication of the documentation is fully automated. Whenever code is pushed to the `main` branch, a GitHub Actions workflow (`.github/workflows/docs.yml`) is automatically triggered. This CI workflow builds the documentation using Zensical and securely deploys the resulting static files directly to **GitHub Pages**. You do not need to run any manual deployment commands.
+The documentation build is validated automatically on every pull request and push to `main` via `.github/workflows/ci.yml`. Publication to **GitHub Pages** is triggered automatically on version tags (`v*.*.*`) in `.github/workflows/release.yml`, once the CI checks (tests, `pre-commit`, and documentation build) and PyPI publication have all succeeded. You do not need to run any manual deployment commands.
 
 ## Making a Release
 

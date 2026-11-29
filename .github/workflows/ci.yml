@@ -6,6 +6,10 @@ on:
       - main
   pull_request:
   workflow_call:
+    inputs:
+      upload-docs-artifact:
+        type: boolean
+        default: false
 
 jobs:
   test:
@@ -44,3 +48,26 @@ jobs:
         with:
           python-version: "3.13"
       - uses: pre-commit/action@v3.0.1
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.2.0
+        with:
+          enable-cache: true
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: uv sync --group dev
+
+      - name: Build documentation
+        run: uv run zensical build
+
+      - name: Upload Pages artifact
+        if: inputs.upload-docs-artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
