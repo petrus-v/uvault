@@ -1,5 +1,6 @@
 import argparse
 import sys
+from uvault import __version__
 from uvault.sync import SyncCommand
 from uvault.develop import DevelopCommand
 from uvault.add import AddCommand
@@ -13,6 +14,12 @@ def main(argv=None):
 
     parser = argparse.ArgumentParser(
         description="Development and vaulting workflow for uv VCS dependencies."
+    )
+    parser.add_argument(
+        "-V",
+        "--version",
+        action="version",
+        version=f"uvault {__version__}",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 

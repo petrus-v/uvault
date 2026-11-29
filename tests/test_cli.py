@@ -1,5 +1,6 @@
 import pytest
 from unittest.mock import patch
+from uvault import __version__
 from uvault.cli import main
 
 
@@ -9,6 +10,15 @@ def test_cli_help(capsys):
     assert exc.value.code == 0
     captured = capsys.readouterr()
     assert "Development and vaulting workflow" in captured.out
+
+
+@pytest.mark.parametrize("flag", ["--version", "-V"])
+def test_cli_version(capsys, flag):
+    with pytest.raises(SystemExit) as exc:
+        main([flag])
+    assert exc.value.code == 0
+    captured = capsys.readouterr()
+    assert captured.out.strip() == f"uvault {__version__}"
 
 
 def test_cli_no_args(capsys):
